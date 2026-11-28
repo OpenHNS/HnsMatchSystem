@@ -433,15 +433,15 @@ public rgFlPlayerFallDamage(id) {
 		hpLeft = 0;
 	}
 
-	if (hns_get_mode() == MODE_MIX && hns_cup_enabled()) {
-		new iPlayers[MAX_PLAYERS], iNum;
-		get_players(iPlayers, iNum, "ce", "SPECTATOR");
-		if (dmg >= 1.0) {
-			for (new i; i < iNum; i++) {
-				client_print_color(iPlayers[i], print_team_blue, "%L", iPlayers[i], "TRNING_DMG_SPEC", g_szPrefix, id, dmg, hpLeft);
-			}
-		}
-	}
+	// if (hns_get_mode() == MODE_MIX && hns_cup_enabled()) {
+	// 	new iPlayers[MAX_PLAYERS], iNum;
+	// 	get_players(iPlayers, iNum, "ce", "SPECTATOR");
+	// 	if (dmg >= 1.0) {
+	// 		for (new i; i < iNum; i++) {
+	// 			client_print_color(iPlayers[i], print_team_blue, "%L", iPlayers[i], "TRNING_DMG_SPEC", g_szPrefix, id, dmg, hpLeft);
+	// 		}
+	// 	}
+	// }
 
 	if (hns_get_mode() != MODE_TRAINING && hns_get_state() != STATE_PAUSED) {
 		return HC_CONTINUE;

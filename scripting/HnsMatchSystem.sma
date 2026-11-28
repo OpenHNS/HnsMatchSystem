@@ -83,17 +83,31 @@ public plugin_init() {
 
 // TODO: Перенести в cup
 public HudTask() {
-	if (g_iCurrentMode == MODE_MIX && hns_cup_enabled()) {
+	if (g_iCurrentMode == MODE_MIX && g_iMatchStatus == MATCH_STARTED && hns_cup_enabled()) {
 		new szTimeToWin[HNS_TEAM][24], szTimeDiff[24];
 
 		new Float:fTimeDiff = floatabs(g_eMatchInfo[e_flSidesTime][g_isTeamTT] - g_eMatchInfo[e_flSidesTime][HNS_TEAM:!g_isTeamTT]);
 		fnConvertTime(fTimeDiff, szTimeDiff, charsmax(szTimeDiff), false);
 
-		new Float:flCapTime = floatmul(g_eMatchInfo[e_mWintime], 60.0);
-		new Float:flTimeToWinA = floatsub(flCapTime, Float:g_eMatchInfo[e_flSidesTime][HNS_TEAM_A]);
-		new Float:flTimeToWinB = floatsub(flCapTime, Float:g_eMatchInfo[e_flSidesTime][HNS_TEAM_B]);
-		fnConvertTime(flTimeToWinA, szTimeToWin[HNS_TEAM_A], 23, false);
-		fnConvertTime(flTimeToWinB, szTimeToWin[HNS_TEAM_B], 23, false);
+		switch (g_iCurrentRules) {
+			case RULES_MR: {
+				fnConvertTime(Float:g_eMatchInfo[e_flSidesTime][HNS_TEAM_A], szTimeToWin[HNS_TEAM_A], 23, false);
+				fnConvertTime(Float:g_eMatchInfo[e_flSidesTime][HNS_TEAM_B], szTimeToWin[HNS_TEAM_B], 23, false);
+			}
+			case RULES_TIMER: {
+				new Float:flCapTime = floatmul(g_eMatchInfo[e_mWintime], 60.0);
+				new Float:flTimeToWinA = floatsub(flCapTime, Float:g_eMatchInfo[e_flSidesTime][HNS_TEAM_A]);
+				new Float:flTimeToWinB = floatsub(flCapTime, Float:g_eMatchInfo[e_flSidesTime][HNS_TEAM_B]);
+				fnConvertTime(flTimeToWinA, szTimeToWin[HNS_TEAM_A], 23, false);
+				fnConvertTime(flTimeToWinB, szTimeToWin[HNS_TEAM_B], 23, false);
+			}
+			default: {
+				return;
+			}
+		}
+
+		new iCurrentRound = g_eMatchInfo[e_iSidesRounds][HNS_TEAM_A] + g_eMatchInfo[e_iSidesRounds][HNS_TEAM_B] + 1;
+		new iMaxRounds = g_iSettings[MAXROUNDS] * 2;
 
 		new iPlayers[MAX_PLAYERS], iNum;
 		get_players(iPlayers, iNum, "ce", "SPECTATOR");
@@ -106,9 +120,17 @@ public HudTask() {
 
 			set_hudmessage(0, 190, 255, -1.0, 0.98, 0, 0.0, 1.0, 0.1, 0.1, -1);
 			if (g_isTeamTT == HNS_TEAM_A) {
-				show_hudmessage(id, "TT [%s] vs [%s] CT (%s diff)", szTimeToWin[HNS_TEAM_A], szTimeToWin[HNS_TEAM_B], szTimeDiff);
+				if (g_iCurrentRules == RULES_MR) {
+					show_hudmessage(id, "TT [%s] vs [%s] CT (%s diff) [%d/%d]", szTimeToWin[HNS_TEAM_A], szTimeToWin[HNS_TEAM_B], szTimeDiff, iCurrentRound, iMaxRounds);
+				} else {
+					show_hudmessage(id, "TT [%s] vs [%s] CT (%s diff)", szTimeToWin[HNS_TEAM_A], szTimeToWin[HNS_TEAM_B], szTimeDiff);
+				}
 			} else {
-				show_hudmessage(id, "TT [%s] vs [%s] CT (%s diff)", szTimeToWin[HNS_TEAM_B], szTimeToWin[HNS_TEAM_A], szTimeDiff);
+				if (g_iCurrentRules == RULES_MR) {
+					show_hudmessage(id, "TT [%s] vs [%s] CT (%s diff) [%d/%d]", szTimeToWin[HNS_TEAM_B], szTimeToWin[HNS_TEAM_A], szTimeDiff, iCurrentRound, iMaxRounds);
+				} else {
+					show_hudmessage(id, "TT [%s] vs [%s] CT (%s diff)", szTimeToWin[HNS_TEAM_B], szTimeToWin[HNS_TEAM_A], szTimeDiff);
+				}
 			}
 		}
 

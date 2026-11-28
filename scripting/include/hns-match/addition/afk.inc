@@ -17,6 +17,11 @@ new iPlayersAfk;
 new Float:flAfkOrigin[MAX_PLAYERS + 1][3];
 
 public taskCheckAfk() {
+	if (g_iCurrentMode == MODE_MIX && hns_cup_enabled()) {
+		ResetAfkData();
+		return;
+	}
+
 	if(task_exists(TASK_AFK)) {
 		return;
 	}
@@ -145,6 +150,11 @@ stock bool:PlayerIsAfk(id) {
 }
 
 public taskSaveAfk() {
+	if (g_iCurrentMode == MODE_MIX && hns_cup_enabled()) {
+		ResetAfkData();
+		return;
+	}
+
 	new iPlayers[MAX_PLAYERS], iNum;
 	get_players(iPlayers, iNum, "ach");
 

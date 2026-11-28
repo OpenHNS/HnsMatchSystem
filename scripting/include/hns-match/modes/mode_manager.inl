@@ -22,7 +22,8 @@ public delayed_mode() {
 		training_start();
 		if (g_aPlayersLoadData) {
 			if (hns_cup_enabled()) {
-				flWaitPlayersTime = 245.0;
+				new pCupDelayMatch = get_cvar_pointer("hns_cup_delaymatch");
+				flWaitPlayersTime = pCupDelayMatch ? get_pcvar_float(pCupDelayMatch) : 245.0;
 				set_task(1.0, "wait_players_cup", .id = TASK_WAIT_CUP, .flags = "b");
 			} else {
 				flWaitPlayersTime = 180.0;
