@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>Документация — HNSMatchSystem</title>
+        <link href="./style.css" rel="stylesheet"/>
+        <script defer="" src="./script.js"></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a class="brand" href="./index.html">HNSMatchSystem</a>
+                <a href="./index.html">Главная</a>
+                <a aria-current="page" href="./documentation.html">Документация</a>
+                <button aria-label="Переключить тему" id="theme">☀</button>
+            </nav>
+        </header>
+        <main class="layout">
+            <aside class="sidebar"><strong>Документация</strong>
+                <a href="#installation">1. Установка системы</a>
+                <a href="#maps">2. Настройка карт</a>
+                <a href="#mysql">3. PTS и MySQL</a>
+                <a href="#watcher">4. Watcher и Full Watcher</a>
+                <a href="#commands">5. Команды и CVAR</a>
+                <a href="#battles">6. Battle Race</a></aside>
+            <article><div class="eyebrow">ДОКУМЕНТАЦИЯ</div><h1 id="intro">HNSMatchSystem</h1><p>Руководство по установке и настройке микс-системы. Материалы из <a href="https://github.com/OpenHNS/HnsMatchSystem/wiki">официальной Wiki</a>.</p>
+                <section class="doc-section" id="installation"><h2>1. Установка системы</h2>
+<h3 id="installation-1">1. Установка зависимостей</h3>
+<p><strong>1.1.</strong> Первым делом, вам необходимо установить все зависимости для микс системы.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">Название</th>
+<th style="text-align:left">Версия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><a href="https://github.com/rehlds/rehlds">ReHLDS</a></td>
+<td style="text-align:left"><a href="https://github.com/rehlds/rehlds/releases"><img alt="Download" src="https://img.shields.io/github/v/release/rehlds/rehlds?include_prereleases&amp;style=flat-square"/></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://github.com/rehlds/ReGameDLL_CS/releases">ReGameDLL_CS</a></td>
+<td style="text-align:left"><a href="https://github.com/rehlds/ReGameDLL_CS/releases"><img alt="Download" src="https://img.shields.io/github/v/release/s1lentq/ReGameDLL_CS?include_prereleases&amp;style=flat-square"/></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://github.com/rehlds/Metamod-R/releases">Metamod-R</a></td>
+<td style="text-align:left"><a href="https://github.com/rehlds/Metamod-R/releases"><img alt="Download" src="https://img.shields.io/github/v/release/rehlds/Metamod-R?include_prereleases&amp;style=flat-square"/></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://github.com/rehlds/resemiclip/releases">ReSemiclip</a></td>
+<td style="text-align:left"><a href="https://github.com/rehlds/resemiclip/releases"><img alt="Download" src="https://img.shields.io/github/v/release/rehlds/resemiclip?include_prereleases&amp;style=flat-square"/></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://www.amxmodx.org/downloads-new.php">AMXModX 1.9</a></td>
+<td style="text-align:left"><a href="https://www.amxmodx.org/downloads-new.php"><img alt="Download" src="https://img.shields.io/badge/AMXModX-%3E%3D1.9.0-blue?style=flat-square"/></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://github.com/rehlds/reapi">ReAPI</a></td>
+<td style="text-align:left"><a href="https://github.com/rehlds/reapi"><img alt="Download" src="https://img.shields.io/github/v/release/rehlds/reapi?include_prereleases&amp;style=flat-square"/></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://dev.mysql.com/downloads/mysql/">MySQL (Необязательно)</a></td>
+<td style="text-align:left"><a href="https://dev.mysql.com/downloads/mysql/"><img alt="Download" src="https://img.shields.io/badge/MySQL-Latest-blue?style=flat-square"/></a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>1.2.</strong> MySQL (необязательно).</p>
+<ul>
+<li>Для работы PTS-статистики понадобятся таблицы MySQL.</li>
+<li>Систему можно использовать без PTS и MySQL. Для этого отключите <code>HnsMatchStatsMysql.amxx</code> в <code>amxmodx/configs/plugins.ini</code>.</li>
+<li><code>HnsMatchOwnage.amxx</code> можно оставить: без MySQL он продолжит работать в режимах разминки, но ownage-статистика матчей сохраняться не будет. Если этот функционал не нужен, плагин также можно отключить.</li>
+<li>Большинство игровых хостингов предоставляют готовую базу данных MySQL.</li>
+</ul>
+<h3 id="installation-2">2. Компиляция/Установка микс системы</h3>
+<p><strong>2.1.</strong> Компилируем все плагины от микс системы.</p>
+<ul>
+<li>!<strong>ОБРАТИТЕ ВНИМАНИЯ</strong>! По мимо большего количества плагинов, у системы очень много <strong>include</strong>, все необходимо копировать в папку с компилятором.</li>
+</ul>
+<p><strong>2.2.</strong> Скопируйте скомпилированные файлы <code>.amxx</code> в директорию: <code>amxmodx/plugins/</code> на вашем сервере.</p>
+<p><strong>2.3.</strong> Пропишите все <code>.amxx</code> системы в файле <code>amxmodx/configs/plugins.ini</code> на вашем сервере.</p>
+<p><strong>2.4.</strong> Скопируйте содержимое папки <code>configs/</code> в директорию: <code>amxmodx/configs/</code> на вашем сервере.</p>
+<p><strong>2.5.</strong> Скопируйте содержимое папки <code>data/lang/</code> в директорию: <code>amxmodx/data/lang/</code> на вашем сервере.</p>
+<p><strong>2.6.</strong> Скопируйте содержимое папки <code>modules/</code> (Если у вас сервер на линуксе, то берем файл <code>.so</code> , если винда <code>.dll</code>) в директорию: <code>amxmodx/modules/</code> на вашем сервере.</p>
+<p><strong>2.7.</strong> Скопируйте содержимое папки <code>cstrike/</code> в директорию: <code>cstrike/</code> на вашем сервере.</p>
+</section>
+
+                <section class="doc-section" id="maps"><h2>2. Настройка карт</h2>
+<h3 id="maps-1">1. Ножевые карты, список карт.</h3>
+<ul>
+<li><strong>Из-за недавних обновлений появилась возможность распределять карты по категориям и поддержка несколько ножевых карт для вашего сервера!</strong></li>
+<li><strong>Также список карт и настройки для карт находятся в одном месте</strong></li>
+<li>Если отключен плагин <code>HnsMatchMaps.sma</code>, то система будет брать ножевую карту с квара <strong>hns_knifemap</strong>, в противном случае, система будет брать ножевые карты с конфигурации плагина <code>HnsMatchMaps.sma</code></li>
+<li>Наш плагин <code>HnsMatchMaps.sma</code> реализует собственный функционал <code>amx_mapmenu</code>, поэтому стандартный плагин <code>mapsmenu.amxx</code> необходимо отключить.</li>
+</ul>
+<p><strong>1.0.</strong> Список карт, категории, настройки <code>HnsMatchMaps.sma</code></p>
+<p><strong>1.1.</strong> В файле <code>amxmodx/configs/mixsystem/hns-maps.ini</code> есть 3 категории:</p>
+<ul>
+<li><code>[knife]</code> - Ножевые карты</li>
+<li><code>[skill]</code> - Скилл карты</li>
+<li><code>[boost]</code> - Буст карты</li>
+</ul>
+<p><strong>1.2.</strong> В файле <code>amxmodx/configs/mixsystem/hns-maps.ini</code> после название карты идут настройки карты:</p>
+<ul>
+<li><code>rayish_brick-world 2.5 15 1 1</code> - Название карты _ Время раунда _ Фриз тайм _ Флешки _ смоки</li>
+</ul>
+<p><strong>1.3.</strong> Вам нужно составить список карт таким образом:</p>
+<pre><code>[knife]
+hnsru_valkyrie
+hnsru_arena
+
+[skill]
+; map_name roundtime freezetime flash smoke
+rayish_brick-world 2.5 5 1 1
+hns_monkeys01 2.5 5 0 1
+
+[boost]
+; map_name roundtime freezetime flash smoke
+hns_piranesi_classic 3.5 15 3 1
+hns_piranesi_boost 4.0 15 3 1
+</code></pre>
+<p><strong>1.3.</strong> После того, как составите карты, у вас будет удобная команда <code>/maps</code></p>
+</section>
+
+                <section class="doc-section" id="mysql"><h2>3. PTS и MySQL</h2>
+<h3 id="mysql-1">1. Что нужно для работы</h3>
+<ul>
+<li>Плагин <code>HnsMatchStatsMysql.amxx</code> должен быть подключен в <code>amxmodx/configs/plugins.ini</code>.</li>
+<li>На сервере должен быть доступен MySQL (локальный или удаленный).</li>
+</ul>
+<h3 id="mysql-2">2. Заполнение конфига БД</h3>
+<p>Откройте файл:</p>
+<p><code>configs/mixsystem/hnsmatch-sql.cfg</code></p>
+<p>Заполните параметры подключения:</p>
+<pre><code class="language-cfg">hns_host "127.0.0.1"
+hns_user "root"
+hns_pass "password"
+hns_db "hns"
+</code></pre>
+<p>Где:</p>
+<ul>
+<li><code>hns_host</code> - адрес MySQL-сервера.</li>
+<li><code>hns_user</code> - пользователь MySQL.</li>
+<li><code>hns_pass</code> - пароль.</li>
+<li><code>hns_db</code> - имя базы данных.</li>
+</ul>
+<h3 id="mysql-3">3. Применение настроек</h3>
+<p>После сохранения:</p>
+<ol>
+<li>Смените карту или перезапустите сервер.</li>
+<li>Плагин сам выполнит <code>exec configs/mixsystem/hnsmatch-sql.cfg</code>.</li>
+<li>Таблицы создаются автоматически при старте (вручную создавать не нужно).</li>
+</ol>
+<h3 id="mysql-4">4. Какие таблицы создает система</h3>
+<p>При успешном подключении <code>HnsMatchStatsMysql</code> создаст:</p>
+<ul>
+<li><code>hns_players</code></li>
+<li><code>hns_pts</code></li>
+<li><code>hns_ownage</code></li>
+</ul>
+<h3 id="mysql-5">5. Быстрая проверка</h3>
+<p>На сервере проверьте:</p>
+<ul>
+<li><code>/rank</code> (или <code>/me</code>) - вывод вашего PTS-ранга.</li>
+<li><code>/pts</code> (или <code>/ptstop</code>) - топ игроков по PTS.</li>
+</ul>
+<p>Если команды работают и показывают данные, подключение к БД настроено корректно.</p>
+<h3 id="mysql-6">6. Типовые проблемы</h3>
+<ul>
+<li><p><code>SQL Error #... Access denied</code>:</p>
+<ul>
+<li>неверный <code>hns_user</code>/<code>hns_pass</code>, либо у пользователя нет прав.</li>
+</ul>
+</li>
+<li><p><code>SQL Error #... Unknown database</code>:</p>
+<ul>
+<li>база из <code>hns_db</code> не создана.</li>
+</ul>
+</li>
+<li><p><code>Can't connect to MySQL server</code>:</p>
+<ul>
+<li>неверный <code>hns_host</code>/порт, либо MySQL недоступен по сети.</li>
+</ul>
+</li>
+<li><p>Команды <code>/rank</code> и <code>/pts</code> не работают:</p>
+<ul>
+<li>проверьте, что <code>HnsMatchStatsMysql.amxx</code> загружен и включен <code>mysql</code> модуль.</li>
+</ul>
+</li>
+</ul>
+<h3 id="mysql-7">7. Рекомендуемые права для пользователя MySQL</h3>
+<p>Для базы, указанной в <code>hns_db</code>, пользователю нужны права минимум на:</p>
+<ul>
+<li><code>SELECT</code></li>
+<li><code>INSERT</code></li>
+<li><code>UPDATE</code></li>
+<li><code>CREATE</code></li>
+</ul>
+<p>Этого достаточно для автосоздания таблиц и обновления PTS.</p>
+</section>
+
+                <section class="doc-section" id="watcher"><h2>4. Watcher и Full Watcher</h2>
+<h3 id="watcher-1">1. Настройка Watcher</h3>
+<ol>
+<li>Откройте файл <code>configs/mixsystem/matchsystem.cfg</code>.</li>
+<li>Измените значение квара <code>hns_watcher_flag</code> (по умолчанию <code>f</code> = <code>ADMIN_MAP</code>).</li>
+<li>Сохраните файл.</li>
+</ol>
+<p>Пример:</p>
+<pre><code class="language-cfg">hns_watcher_flag "f"
+</code></pre>
+<h3 id="watcher-2">2. Настройка доступа в <code>cmdaccess.ini</code> для Watcher</h3>
+<p>После выбора флага Watcher откройте <code>configs/cmdaccess.ini</code> и выдайте этому флагу доступ к базовым AMXX-командам:</p>
+<pre><code class="language-cfg">"amx_slay"      "f" ; admincmd.amxx
+"amx_slap"      "f" ; admincmd.amxx
+"amx_map"       "f" ; admincmd.amxx
+"amx_slapmenu"  "f" ; plmenu.amxx
+"amx_teammenu"  "f" ; plmenu.amxx
+"amx_mapmenu"   "f" ; mapsmenu.amxx
+</code></pre>
+<p>Важно:</p>
+<ul>
+<li>Если вы используете не <code>f</code>, а другой флаг в <code>hns_watcher_flag</code>, замените <code>"f"</code> в примере на ваш флаг.</li>
+<li>После изменений перезапустите сервер или смените карту.</li>
+</ul>
+<h3 id="watcher-3">3. Настройка Full Watcher</h3>
+<ol>
+<li>Откройте файл <code>configs/mixsystem/matchsystem.cfg</code>.</li>
+<li>Измените значение квара <code>hns_fullwatcher_flag</code> (по умолчанию <code>m</code> = <code>ADMIN_LEVEL_A</code>).</li>
+<li>Сохраните файл.</li>
+</ol>
+<p>Пример:</p>
+<pre><code class="language-cfg">hns_fullwatcher_flag "m"
+</code></pre>
+<h3 id="watcher-4">4. Что дает каждая роль</h3>
+<ul>
+<li><p><code>Watcher</code>:</p>
+<ul>
+<li>доступ к управлению миксом (<code>/mix</code>, <code>/mode</code>, запуск/остановка режимов, пауза, свап и т.д.).</li>
+<li>доступ к watcher-меню (<code>/watcher</code>, <code>/wt</code>).</li>
+</ul>
+</li>
+<li><p><code>Full Watcher</code>:</p>
+<ul>
+<li>все возможности <code>Watcher</code>.</li>
+<li>расширенные действия в watcher-меню (например, kick-меню).</li>
+<li>админская замена через ReControl (<code>hns_transfer</code>, <code>/rea</code>).</li>
+</ul>
+</li>
+</ul>
+<h3 id="watcher-5">5. Проверка после настройки</h3>
+<ol>
+<li>Выдайте игроку нужный AMXX-флаг (например, через <code>users.ini</code>).</li>
+<li>Зайдите на сервер под этим аккаунтом.</li>
+<li>Проверьте команды:<ul>
+<li>для <code>Watcher</code>: <code>/mix</code>, <code>/watcher</code></li>
+<li>для <code>Full Watcher</code>: <code>/watcher</code> + функции full watcher (kick/transfer и т.д.).</li>
+</ul>
+</li>
+</ol>
+</section>
+
+                <section class="doc-section" id="commands"><h2>5. Команды и CVAR</h2>
+<h3 id="commands-1">1. Команды ядра (HnsMatchSystem)</h3>
+<h4 id="commands-2">1.1 Игровые команды (доступны игрокам)</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>surrender, sur</td>
+<td>Голосование за сдачу</td>
+</tr>
+<tr>
+<td>score, s</td>
+<td>Показать счет/таймер</td>
+</tr>
+<tr>
+<td>back, spec</td>
+<td>В спектаторы / обратно</td>
+</tr>
+<tr>
+<td>pick</td>
+<td>Меню пика</td>
+</tr>
+<tr>
+<td>np, noplay</td>
+<td>Статус «не играю»</td>
+</tr>
+<tr>
+<td>ip, play</td>
+<td>Статус «играю»</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="commands-3">1.2 Watcher-команды</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mix</td>
+<td>Главное меню микс-системы</td>
+</tr>
+<tr>
+<td>mode, type</td>
+<td>Меню выбора режима матча</td>
+</tr>
+<tr>
+<td>mr, maxround</td>
+<td>Режим матча MaxRounds</td>
+</tr>
+<tr>
+<td>timer, wintime</td>
+<td>Режим матча Timer</td>
+</tr>
+<tr>
+<td>duel, versus</td>
+<td>Режим матча Duel (1vs1)</td>
+</tr>
+<tr>
+<td>pub, public</td>
+<td>Режим разминки Public</td>
+</tr>
+<tr>
+<td>dm, deathmatch</td>
+<td>Режим разминки DeathMatch</td>
+</tr>
+<tr>
+<td>dm1tt, dm1</td>
+<td>Режим разминки DeathMatch 1 TT</td>
+</tr>
+<tr>
+<td>zm, zombie</td>
+<td>Режим разминки Zombie</td>
+</tr>
+<tr>
+<td>skill</td>
+<td>Режим мода Skill</td>
+</tr>
+<tr>
+<td>boost</td>
+<td>Режим мода Boost</td>
+</tr>
+<tr>
+<td>rr, restart</td>
+<td>Рестарт раунда</td>
+</tr>
+<tr>
+<td>bld, blend</td>
+<td>Перемешать команды</td>
+</tr>
+<tr>
+<td>swap</td>
+<td>Свап команд</td>
+</tr>
+<tr>
+<td>specall</td>
+<td>Всех в спектаторы</td>
+</tr>
+<tr>
+<td>ttall</td>
+<td>Всех в TT</td>
+</tr>
+<tr>
+<td>ctall</td>
+<td>Всех в CT</td>
+</tr>
+<tr>
+<td>startmix, start</td>
+<td>Запуск микса</td>
+</tr>
+<tr>
+<td>kniferound, kf</td>
+<td>Запуск ножевого раунда</td>
+</tr>
+<tr>
+<td>captain, cap</td>
+<td>Запуск капитан режима</td>
+</tr>
+<tr>
+<td>stop, cancel</td>
+<td>Остановить текущий режим</td>
+</tr>
+<tr>
+<td>pause, ps</td>
+<td>Пауза</td>
+</tr>
+<tr>
+<td>live, unpause</td>
+<td>Снять паузу</td>
+</tr>
+</tbody>
+</table></div>
+<p>Клавиша <code>N</code> (<code>nightvision</code>) также открывает главное меню микс-системы.</p>
+<h4 id="commands-4">1.3 Watcher-команды с параметрами</h4>
+<p>Эти команды вводятся в чат с префиксом <code>/</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Параметр</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/roundtime</td>
+<td><code>&lt;float&gt;</code></td>
+<td>Установить <code>mp_roundtime</code></td>
+</tr>
+<tr>
+<td>/mr</td>
+<td><code>&lt;int&gt;</code></td>
+<td>Установить число раундов MR</td>
+</tr>
+<tr>
+<td>/wintime</td>
+<td><code>&lt;float&gt;</code></td>
+<td>Установить <code>hns_wintime</code></td>
+</tr>
+<tr>
+<td>/tt</td>
+<td><code>mm:ss</code></td>
+<td>Принудительно выставить время TT</td>
+</tr>
+<tr>
+<td>/ct</td>
+<td><code>mm:ss</code></td>
+<td>Принудительно выставить время CT</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="commands-5">2. Команды дополнительных плагинов</h3>
+<h4 id="commands-6">2.1 HnsMatchTraining</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>training, tr</td>
+<td>Тренировочное меню</td>
+</tr>
+<tr>
+<td>checkpoint, cp</td>
+<td>Сохранить checkpoint</td>
+</tr>
+<tr>
+<td>teleport, tp</td>
+<td>Телепорт к checkpoint</td>
+</tr>
+<tr>
+<td>gocheck, gc</td>
+<td>Телепорт к checkpoint</td>
+</tr>
+<tr>
+<td>stuck, st</td>
+<td>Анти-застревание</td>
+</tr>
+<tr>
+<td>respawn, rp</td>
+<td>Респавн</td>
+</tr>
+<tr>
+<td>noclip, clip</td>
+<td>Вкл/выкл noclip</td>
+</tr>
+<tr>
+<td>showdamage, showdmg</td>
+<td>Вкл/выкл показ урона</td>
+</tr>
+<tr>
+<td>angles, ang</td>
+<td>Сохранить углы взгляда</td>
+</tr>
+<tr>
+<td>weapons, weap</td>
+<td>Меню оружия</td>
+</tr>
+<tr>
+<td>scout, sc</td>
+<td>Выдать scout</td>
+</tr>
+<tr>
+<td>usp, pistol</td>
+<td>Выдать usp</td>
+</tr>
+<tr>
+<td>awp, sniper</td>
+<td>Выдать awp</td>
+</tr>
+<tr>
+<td>m4a1, m4</td>
+<td>Выдать m4a1</td>
+</tr>
+<tr>
+<td>grenade, flash</td>
+<td>Выдать гранаты</td>
+</tr>
+</tbody>
+</table></div>
+<p>Команды доступны в тренировочном режиме или во время паузы. Консольные команды <code>+hook</code> и <code>-hook</code> управляют hook-механикой тренировочного gameplay.</p>
+<h4 id="commands-7">2.2 HnsMatchWatcher</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rnw, rocknewwatcher</td>
+<td>Запуск голосования за нового watcher</td>
+</tr>
+<tr>
+<td>unrnw, nornw</td>
+<td>Отмена голоса за нового watcher</td>
+</tr>
+<tr>
+<td>watcher, wt</td>
+<td>Меню watcher (нужен watcher-флаг)</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="commands-8">2.3 HnsMatchRecontrol</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>co</td>
+<td>Передача контроля (control)</td>
+</tr>
+<tr>
+<td>control, con</td>
+<td>Передача контроля (control)</td>
+</tr>
+<tr>
+<td>re</td>
+<td>Замена игрока (replace)</td>
+</tr>
+<tr>
+<td>replace, rep</td>
+<td>Замена игрока (replace)</td>
+</tr>
+<tr>
+<td>rea</td>
+<td>Админская замена через меню</td>
+</tr>
+<tr>
+<td>drop</td>
+<td>Открыть меню передачи контроля вместо выбрасывания оружия</td>
+</tr>
+<tr>
+<td>hns_transfer</td>
+<td>Открыть меню админской замены</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>co</code> / <code>control</code> управляются CVAR <code>hns_enable_control</code>, а <code>re</code> / <code>replace</code> — CVAR <code>hns_enable_replace</code>. В CUP-режиме обе функции заблокированы. <code>rea</code> и <code>hns_transfer</code> требуют Full Watcher.</p>
+<h4 id="commands-9">2.4 HnsMatchPlayerInfo</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hud, hudinfo</td>
+<td>Вкл/выкл HUD</td>
+</tr>
+<tr>
+<td>ri, roundinfo</td>
+<td>Вкл/выкл round info</td>
+</tr>
+<tr>
+<td>top, tops</td>
+<td>Топ игроков (если не используется API-статистика)</td>
+</tr>
+<tr>
+<td>showspec, speclist</td>
+<td>Вкл/выкл список наблюдателей</td>
+</tr>
+<tr>
+<td>spechide, hidespec</td>
+<td>Скрыть себя из speclist</td>
+</tr>
+<tr>
+<td>/dmg [игрок]</td>
+<td>Показать полученный урон себе или указанному игроку</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="commands-10">2.5 HnsMatchStatsMysql</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rank, me</td>
+<td>Показать свой PTS-ранг</td>
+</tr>
+<tr>
+<td>pts, ptstop</td>
+<td>Топ по PTS</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="commands-11">2.6 HnsMatchMaps</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>map, maps</td>
+<td>Открыть меню карт</td>
+</tr>
+<tr>
+<td>amx_mapmenu, amx_mapsmenu</td>
+<td>Открыть меню карт</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="commands-12">2.7 HnsMatchBattles</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>race, racemenu</td>
+<td>Открыть меню Battle Race (требуется Watcher)</td>
+</tr>
+<tr>
+<td>arenas, arenasmenu</td>
+<td>Открыть меню арен и телепортов</td>
+</tr>
+</tbody>
+</table></div>
+<p>Battle-команды работают на ножевых картах при загруженной конфигурации арен.</p>
+<h3 id="commands-13">3. CVAR ядра HnsMatchSystem</h3>
+<p>Источник: <code>scripting/include/hns-match/addition/cvars.inc</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>CVAR</th>
+<th>По умолчанию</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hns_rules</code></td>
+<td><code>0</code></td>
+<td>Режим матча (0 = MR, 1 = Timer)</td>
+</tr>
+<tr>
+<td><code>hns_wintime</code></td>
+<td><code>15</code></td>
+<td>Время до победы в Timer</td>
+</tr>
+<tr>
+<td><code>hns_rounds</code></td>
+<td><code>6</code></td>
+<td>Кол-во раундов MR (за сторону)</td>
+</tr>
+<tr>
+<td><code>hns_duel</code></td>
+<td><code>3</code></td>
+<td>Legacy-параметр (в текущей points-реализации не используется)</td>
+</tr>
+<tr>
+<td><code>hns_boost</code></td>
+<td><code>0</code></td>
+<td>Boost режим (0/1)</td>
+</tr>
+<tr>
+<td><code>hns_onehpmode</code></td>
+<td><code>0</code></td>
+<td>1 HP режим (0/1)</td>
+</tr>
+<tr>
+<td><code>hns_flash</code></td>
+<td><code>1</code></td>
+<td>Кол-во flash</td>
+</tr>
+<tr>
+<td><code>hns_smoke</code></td>
+<td><code>1</code></td>
+<td>Кол-во smoke</td>
+</tr>
+<tr>
+<td><code>hns_last</code></td>
+<td><code>1</code></td>
+<td>Выдача гранаты последнему TT (0/1)</td>
+</tr>
+<tr>
+<td><code>hns_dmrespawn</code></td>
+<td><code>3</code></td>
+<td>Время респавна в DM</td>
+</tr>
+<tr>
+<td><code>hns_survotetime</code></td>
+<td><code>10</code></td>
+<td>Время голосования surrender</td>
+</tr>
+<tr>
+<td><code>hns_surtimedelay</code></td>
+<td><code>120</code></td>
+<td>Задержка до возможности surrender</td>
+</tr>
+<tr>
+<td><code>hns_randompick</code></td>
+<td><code>1</code></td>
+<td>Случайный пик (0/1)</td>
+</tr>
+<tr>
+<td><code>hns_time_randompick</code></td>
+<td><code>25</code></td>
+<td>Время random pick</td>
+</tr>
+<tr>
+<td><code>hns_knifemap</code></td>
+<td><code>35hp_2</code></td>
+<td>Ножевая карта (fallback)</td>
+</tr>
+<tr>
+<td><code>hns_prefix</code></td>
+<td><code>Match</code></td>
+<td>Префикс чата системы</td>
+</tr>
+<tr>
+<td><code>hns_gamename</code></td>
+<td><code>Hide'n'Seek</code></td>
+<td>Gamename</td>
+</tr>
+<tr>
+<td><code>hns_watcher_flag</code></td>
+<td><code>f</code></td>
+<td>Флаг watcher</td>
+</tr>
+<tr>
+<td><code>hns_fullwatcher_flag</code></td>
+<td><code>m</code></td>
+<td>Флаг full watcher</td>
+</tr>
+<tr>
+<td><code>hns_admin_flag</code></td>
+<td><code>d</code></td>
+<td>Флаг admin</td>
+</tr>
+<tr>
+<td><code>hns_points_distance_1</code></td>
+<td><code>150</code></td>
+<td>Duel(points): дистанция 1</td>
+</tr>
+<tr>
+<td><code>hns_points_distance_2</code></td>
+<td><code>250</code></td>
+<td>Duel(points): дистанция 2</td>
+</tr>
+<tr>
+<td><code>hns_points_distance_3</code></td>
+<td><code>350</code></td>
+<td>Duel(points): дистанция 3</td>
+</tr>
+<tr>
+<td><code>hns_points_add_1</code></td>
+<td><code>0.25</code></td>
+<td>Duel(points): прибавка очков в зоне 1</td>
+</tr>
+<tr>
+<td><code>hns_points_add_2</code></td>
+<td><code>0.1</code></td>
+<td>Duel(points): прибавка очков в зоне 2</td>
+</tr>
+<tr>
+<td><code>hns_points_add_3</code></td>
+<td><code>0.05</code></td>
+<td>Duel(points): прибавка очков в зоне 3</td>
+</tr>
+<tr>
+<td><code>hns_points_b_debug</code></td>
+<td><code>1</code></td>
+<td>Duel(points): отрисовка beam debug</td>
+</tr>
+<tr>
+<td><code>hns_points_d_debug</code></td>
+<td><code>0</code></td>
+<td>Duel(points): отрисовка линий дистанции</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="commands-14">4. CVAR MySQL статистики</h3>
+<p>Источник: <code>scripting/HnsMatchStatsMysql.sma</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>CVAR</th>
+<th>По умолчанию</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hns_host</code></td>
+<td><code>127.0.0.1</code></td>
+<td>Хост MySQL</td>
+</tr>
+<tr>
+<td><code>hns_user</code></td>
+<td><code>root</code></td>
+<td>Пользователь MySQL</td>
+</tr>
+<tr>
+<td><code>hns_pass</code></td>
+<td><code>root</code></td>
+<td>Пароль MySQL</td>
+</tr>
+<tr>
+<td><code>hns_db</code></td>
+<td><code>hns</code></td>
+<td>База данных MySQL</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="commands-15">5. Где редактировать значения</h3>
+<ul>
+<li>Основной конфиг: <code>configs/mixsystem/matchsystem.cfg</code></li>
+<li>MySQL конфиг: <code>configs/mixsystem/hnsmatch-sql.cfg</code></li>
+</ul>
+</section>
+
+                <section class="doc-section" id="battles"><h2>6. Battle Race</h2>
+<h3 id="battles-1">1. Что это</h3>
+<p><code>HnsMatchBattles</code> добавляет:</p>
+<ul>
+<li><code>Battle race</code> как альтернативу ножевому решению (в captain-контексте),</li>
+<li>ручной запуск race через <code>/race</code>,</li>
+<li>меню телепортов/арен через <code>/arenas</code>.</li>
+</ul>
+<p>Плагин работает только на ножевых картах.</p>
+<h3 id="battles-2">2. Подключение плагина</h3>
+<ol>
+<li>Убедитесь, что <code>HnsMatchBattles.amxx</code> добавлен в <code>amxmodx/configs/plugins.ini</code>.</li>
+<li>Убедитесь, что скопирован конфиг <code>configs/mixsystem/hns-arenas.ini</code>.</li>
+<li>(Опционально) Подключите <code>HnsMatchMaps.amxx</code>:</li>
+</ol>
+<ul>
+<li>если он есть, knife-карта определяется через <code>HnsMatchMaps</code>,</li>
+<li>если его нет, используется fallback по <code>hns_knifemap</code>.</li>
+</ul>
+<h3 id="battles-3">3. Формат <code>hns-arenas.ini</code></h3>
+<p>Файл: <code>configs/mixsystem/hns-arenas.ini</code></p>
+<p>Используются секции двух типов:</p>
+<ul>
+<li><code>[mapname:races]</code></li>
+<li><code>[mapname:teleports]</code></li>
+</ul>
+<p>Формат строки:
+<code>Название в меню = targetname</code></p>
+<p>Пример:</p>
+<pre><code class="language-ini">[ka_guard_knife:races]
+fastrun     = start_04
+Bhop red    = start_03
+Bhop yellow = start_02
+Bhop white  = start_01
+
+[ka_guard_knife:teleports]
+spawn 1     = j
+spawn 2     = k
+</code></pre>
+<p>Важно:</p>
+<ul>
+<li><code>:races</code> используются в <code>/race</code> и <code>/arenas</code>.</li>
+<li><code>:teleports</code> используются только в <code>/arenas</code>.</li>
+</ul>
+<h3 id="battles-4">4. Какие энтити используются</h3>
+<ul>
+<li>Для <code>:races</code> плагин ищет точку по <code>trigger_multiple</code> с нужным <code>targetname</code>.</li>
+<li>Для <code>:teleports</code> плагин ищет точку по <code>info_target</code> с нужным <code>targetname</code>.</li>
+</ul>
+<p>Иными словами, targetname для телепортов должен быть на <code>info_target</code>.</p>
+<h3 id="battles-5">5. Команды и условия доступа</h3>
+<ul>
+<li><p><code>/race</code> (<code>racemenu</code>) — watcher-команда, доступна только:</p>
+<ul>
+<li>на knife-карте,</li>
+<li>в <code>MODE_TRAINING</code>,</li>
+<li>при <code>MATCH_NONE</code>.</li>
+</ul>
+</li>
+<li><p><code>/arenas</code> (<code>arenasmenu</code>) — команда, доступна только:</p>
+<ul>
+<li>на knife-карте,</li>
+<li>в <code>MODE_TRAINING</code>,</li>
+<li>при <code>MATCH_NONE</code>, <code>MATCH_TEAMPICK</code>, <code>MATCH_CUPPICK</code>, <code>MATCH_MAPPICK</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="battles-6">6. Поведение в captain-режиме</h3>
+<p>После выбора капитанов, если battles доступны (плагин загружен и найдены race-арены), появляется выбор:</p>
+<ul>
+<li><code>Knife round</code></li>
+<li><code>Battle race</code></li>
+</ul>
+<p>Если battles недоступны, система автоматически делает fallback на обычный knife decide.</p>
+<h3 id="battles-7">7. Типовые проблемы</h3>
+<ul>
+<li><p><code>Battle menu unavailable</code>:</p>
+<ul>
+<li>нет race-секций для текущей карты в <code>hns-arenas.ini</code>,</li>
+<li>не knife-карта,</li>
+<li>плагин battles не загружен.</li>
+</ul>
+</li>
+<li><p><code>/arenas</code> телепортирует не туда:</p>
+<ul>
+<li>проверьте, что targetname взят именно с <code>info_target</code>.</li>
+</ul>
+</li>
+</ul>
+</section>
+</article>
+            <aside class="toc"><strong>На этой странице</strong>
+                <div class="toc-group" data-section="installation"><strong>Установка системы</strong>
+                <a href="#installation-1">1. Установка зависимостей</a>
+                <a href="#installation-2">2. Компиляция/Установка микс системы</a></div>
+                <div class="toc-group" data-section="maps"><strong>Настройка карт</strong>
+                <a href="#maps-1">1. Ножевые карты, список карт.</a></div>
+                <div class="toc-group" data-section="mysql"><strong>PTS и MySQL</strong>
+                <a href="#mysql-1">1. Что нужно для работы</a>
+                <a href="#mysql-2">2. Заполнение конфига БД</a>
+                <a href="#mysql-3">3. Применение настроек</a>
+                <a href="#mysql-4">4. Какие таблицы создает система</a>
+                <a href="#mysql-5">5. Быстрая проверка</a>
+                <a href="#mysql-6">6. Типовые проблемы</a>
+                <a href="#mysql-7">7. Рекомендуемые права для пользователя MySQL</a></div>
+                <div class="toc-group" data-section="watcher"><strong>Watcher и Full Watcher</strong>
+                <a href="#watcher-1">1. Настройка Watcher</a>
+                <a href="#watcher-2">2. Настройка доступа в cmdaccess.ini для Watcher</a>
+                <a href="#watcher-3">3. Настройка Full Watcher</a>
+                <a href="#watcher-4">4. Что дает каждая роль</a>
+                <a href="#watcher-5">5. Проверка после настройки</a></div>
+                <div class="toc-group" data-section="commands"><strong>Команды и CVAR</strong>
+                <a href="#commands-1">1. Команды ядра (HnsMatchSystem)</a>
+                <a href="#commands-2">1.1 Игровые команды (доступны игрокам)</a>
+                <a href="#commands-3">1.2 Watcher-команды</a>
+                <a href="#commands-4">1.3 Watcher-команды с параметрами</a>
+                <a href="#commands-5">2. Команды дополнительных плагинов</a>
+                <a href="#commands-6">2.1 HnsMatchTraining</a>
+                <a href="#commands-7">2.2 HnsMatchWatcher</a>
+                <a href="#commands-8">2.3 HnsMatchRecontrol</a>
+                <a href="#commands-9">2.4 HnsMatchPlayerInfo</a>
+                <a href="#commands-10">2.5 HnsMatchStatsMysql</a>
+                <a href="#commands-11">2.6 HnsMatchMaps</a>
+                <a href="#commands-12">2.7 HnsMatchBattles</a>
+                <a href="#commands-13">3. CVAR ядра HnsMatchSystem</a>
+                <a href="#commands-14">4. CVAR MySQL статистики</a>
+                <a href="#commands-15">5. Где редактировать значения</a></div>
+                <div class="toc-group" data-section="battles"><strong>Battle Race</strong>
+                <a href="#battles-1">1. Что это</a>
+                <a href="#battles-2">2. Подключение плагина</a>
+                <a href="#battles-3">3. Формат hns-arenas.ini</a>
+                <a href="#battles-4">4. Какие энтити используются</a>
+                <a href="#battles-5">5. Команды и условия доступа</a>
+                <a href="#battles-6">6. Поведение в captain-режиме</a>
+                <a href="#battles-7">7. Типовые проблемы</a></div></aside>
+        </main>
+        <footer>HNSMatchSystem · Counter-Strike 1.6 / AMX Mod X</footer>
+    </body>
+</html>
