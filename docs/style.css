@@ -245,7 +245,7 @@ article h2 {
 }
 
 article p,article li {
-    color: var(--muted);
+    color: var(--text);
 }
 
 pre {
