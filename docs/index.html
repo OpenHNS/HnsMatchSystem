@@ -1,49 +1,144 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="utf-8"/>
-        <meta content="width=device-width,initial-scale=1" name="viewport"/>
-        <title>Главная — HnsMatchSystem</title>
-        <link href="./style.css" rel="stylesheet"/>
-        <script defer="" src="./script.js"></script>
-    </head>
-    <body>
-        <header>
-            <nav>
-                <a class="brand" href="./index.html">HnsMatchSystem</a>
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="description" content="HnsMatchSystem — система проведения Hide'n'Seek матчей для Counter-Strike 1.6 на AMX Mod X."/>
+    <meta name="theme-color" content="#0a0d12"/>
+    <title>HnsMatchSystem — матчи Hide'n'Seek для CS 1.6</title>
+    <link href="./style.css" rel="stylesheet"/>
+    <script defer src="./script.js"></script>
+</head>
+<body class="home-page">
+    <header>
+        <nav aria-label="Основная навигация">
+            <a class="brand" href="./index.html" aria-label="OpenHNS — главная"><span>Open<span>HNS</span></span></a>
+            <div class="nav-links">
                 <a aria-current="page" href="./index.html">Главная</a>
+                <a href="#features">Возможности</a>
+                <a href="#flow">Как проходит матч</a>
                 <a href="./documentation.html">Документация</a>
-                <button aria-label="Переключить тему" id="theme">☀</button>
-            </nav>
-        </header>
-        <main class="home">
-            <section class="hero">
-                <div class="eyebrow">COUNTER-STRIKE 1.6 / AMX MOD X</div>
-                <h1>HnsMatchSystem</h1>
-                <h2>HideNSeek Match System</h2>
-                <p>Микс-система для серверов HideNSeek. Организация матчей, настройка игрового процесса и управление сервером в одном проекте.</p>
-                <div class="actions"><a class="btn primary" href="./documentation.html#installation">Установка →</a><a class="btn" href="./documentation.html">Документация</a>
-                    <a class="btn" href="https://github.com/OpenHNS/HnsMatchSystem">GitHub</a>
+            </div>
+            <a class="github-link" href="https://github.com/OpenHNS/HnsMatchSystem" target="_blank" rel="noreferrer" aria-label="Открыть HnsMatchSystem на GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.23c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.69 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.47.11-3.05 0 0 .98-.31 3.16 1.19A11 11 0 0 1 12 6.1c.98 0 1.95.13 2.87.38 2.19-1.5 3.16-1.19 3.16-1.19.64 1.58.24 2.76.12 3.05.75.81 1.2 1.84 1.2 3.1 0 4.42-2.73 5.39-5.32 5.68.42.36.79 1.07.79 2.16v3.25c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
+            <button class="theme-toggle" aria-label="Переключить тему" id="theme">☀</button>
+        </nav>
+    </header>
+
+    <main class="home">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <div class="eyebrow"><span></span> OPEN SOURCE · AMX MOD X</div>
+                <h1 id="hero-title" aria-label="HnsMatchSystem. Хнс микс система">HnsMatchSystem<br/><em><span id="typewriter">Хнс микс система</span></em></h1>
+                <p class="hero-lead">Система матчей (миксов) для мода Hide'N'Seek в Counter-Strike 1.6.</p>
+                <div class="actions">
+                    <a class="btn primary" href="./documentation.html#installation">Начать установку</a>
+                    <a class="btn secondary" href="https://github.com/OpenHNS/HnsMatchSystem" target="_blank" rel="noreferrer">Посмотреть на GitHub</a>
                 </div>
-            </section>
-            <section aria-label="Возможности" class="cards">
-                <div class="feature">
-                    <span>01 / MATCH</span>
-                    <h3>Игровые режимы</h3>
-                    <p>MaxRounds, Timer, Duel (1vs1), Boost и Skill. Разминка Public, DeathMatch и Zombie.</p>
+                <div class="hero-meta" aria-label="Зависимости проекта">
+                    <a href="https://github.com/rehlds/rehlds/releases" target="_blank" rel="noreferrer"><b>01</b> ReHLDS</a>
+                    <a href="https://github.com/rehlds/ReGameDLL_CS/releases" target="_blank" rel="noreferrer"><b>02</b> ReGameDLL_CS</a>
+                    <a href="https://github.com/rehlds/Metamod-R/releases" target="_blank" rel="noreferrer"><b>03</b> Metamod-R</a>
+                    <a href="https://github.com/rehlds/resemiclip/releases" target="_blank" rel="noreferrer"><b>04</b> ReSemiclip</a>
+                    <a href="https://www.amxmodx.org/downloads-new.php" target="_blank" rel="noreferrer"><b>05</b> AMX Mod X 1.9+</a>
+                    <a href="https://github.com/rehlds/reapi" target="_blank" rel="noreferrer"><b>06</b> ReAPI</a>
                 </div>
-                <div class="feature">
-                    <span>02 / CONFIG</span>
-                    <h3>Гибкая настройка</h3>
-                    <p>Категории карт, параметры раундов и гранат, PTS-статистика через MySQL (необязательно).</p>
+            </div>
+            <div class="match-console" aria-label="Пример панели текущего матча">
+                <div class="console-top"><span><i></i> MATCH LIVE</span><span>hns_floppytown</span></div>
+                <div class="round-label">MAXROUNDS · ROUND 9 / 14</div>
+                <div class="scoreboard">
+                    <div class="team team-alpha"><span class="team-sign">A</span><div><small>TEAM</small><strong>ALPHA</strong></div><b>04</b></div>
+                    <div class="timer"><span>01:37</span><small>ROUND TIME</small></div>
+                    <div class="team team-omega"><b>05</b><div><small>TEAM</small><strong>OMEGA</strong></div><span class="team-sign">Ω</span></div>
                 </div>
-                <div class="feature">
-                    <span>03 / CONTROL</span>
-                    <h3>Управление</h3>
-                    <p>Watcher и Full Watcher, управление матчами, капитанский режим, тренировки и Battle Race.</p>
-                </div>
-            </section>
-        </main>
-        <footer>HnsMatchSystem · Counter-Strike 1.6 / AMX Mod X</footer>
-    </body>
+                <div class="console-divider"></div>
+                <div class="console-stats"><div><span>MODE</span><strong>Skill</strong></div><div><span>PLAYERS</span><strong>10 / 10</strong></div><div><span>WATCHER</span><strong>Admin</strong></div></div>
+                <div class="console-log"><span>&gt;</span> Teams swap after the round <i></i></div>
+                <span class="corner corner-a"></span><span class="corner corner-b"></span>
+            </div>
+        </section>
+
+        <section class="trust-line" aria-label="Ключевые свойства"><p>Одна система для всего игрового цикла</p><div><span>Разминка</span><i></i><span>Выбор команд</span><i></i><span>Матч</span><i></i><span>Статистика</span></div></section>
+
+        <section class="features-section" id="features" aria-labelledby="features-title">
+            <div class="section-heading"><div><div class="eyebrow"><span></span> ВОЗМОЖНОСТИ</div><h2 id="features-title">Всё необходимое<br/>для матч-сервера</h2></div><p>Модульная система закрывает рутину администратора и оставляет ему главное — контроль над игрой.</p></div>
+            <div class="feature-grid">
+                <article class="feature"><div class="feature-icon" aria-hidden="true">⌁</div><span class="feature-index">01 / WARMUP</span><h3>Режимы разминки</h3><p>Помимо тренировочного режима, доступно несколько режимов для разминки перед началом игры.</p><div class="mode-pills"><span>PUBLIC</span><span>DEATHMATCH</span><span>1TT</span><span>ZOMBIE</span></div></article>
+                <article class="feature"><div class="feature-icon" aria-hidden="true">◫</div><span class="feature-index">02 / TEAMS</span><h3>Распределение команд</h3><p>Капитаны по очереди выбирают игроков. Два ножевых раунда определяют право первого выбора состава и право начать матч за сторону TT после смены карты.</p><div class="mode-pills"><span>KNIFE</span><span>CAPTAIN</span></div></article>
+                <article class="feature"><div class="feature-icon" aria-hidden="true">◇</div><span class="feature-index">03 / BATTLES</span><h3>Battle Race и Arenas</h3><p>Альтернатива ножевому этапу в knife-контексте и отдельные соревновательные race-запуски.</p><div class="mode-pills"><span>BATTLE RACE</span><span>ARENAS</span></div></article>
+                <article class="feature feature-wide"><div class="feature-icon" aria-hidden="true">◎</div><span class="feature-index">04 / MATCH</span><h3>Три режима матча</h3><p>Классический матч по раундам, соревнование на время или динамичная дуэль один на один. Подробнее о логике каждого режима — ниже.</p><div class="mode-pills"><span>MAXROUNDS</span><span>WINTIME</span><span>1 × 1</span></div></article>
+                <article class="feature"><div class="feature-icon" aria-hidden="true">N</div><span class="feature-index">05 / ADMIN</span><h3>Watcher menu</h3><p>Администратор управляет матчем через меню Watcher: запуск, контроль игроков и ключевые решения.</p><div class="mode-pills"><span>MENU N</span><span>FULL WATCHER</span></div></article>
+                <article class="feature"><div class="feature-icon" aria-hidden="true">!</div><span class="feature-index">06 / CONTROL</span><h3>Игровые ситуации</h3><p>Surrender, контроль AFK и выхода игрока помогают корректно завершать спорные ситуации.</p><div class="mode-pills"><span>SURRENDER</span><span>AFK</span><span>PLAYER LEAVE</span></div></article>
+            </div>
+        </section>
+
+        <section class="about-section" id="about" aria-labelledby="about-title">
+            <div class="about-intro">
+                <div class="eyebrow"><span></span> ОПИСАНИЕ</div>
+                <h2 id="about-title">Система зависит<br/>от администратора.</h2>
+                <p>HnsMatchSystem не является полностью автоматической системой. За проведение микса отвечает игрок с правами Watcher, а плагины помогают ему провести все этапы последовательно и без ручной рутины.</p>
+            </div>
+            <div class="about-list">
+                <article><span>WATCHER</span><div><h3>Оператор матча</h3><p>Запускает миксы, следит за ходом игры и принимает административные решения через специальное меню.</p></div></article>
+                <article><span>FULL WATCHER</span><div><h3>Расширенные права</h3><p>Может кикать и блокировать игроков для миксов, а также выдавать и забирать права Watcher.</p></div></article>
+                <article><span>MATCH START</span><div><h3>Последовательный запуск</h3><p>Капитаны играют ножевой раунд, набирают команды и выбирают карту. После её смены система ждёт игроков и запускает матч.</p></div></article>
+            </div>
+        </section>
+
+        <section class="flow-section" id="flow" aria-labelledby="flow-title">
+            <div class="section-heading compact"><div><div class="eyebrow"><span></span> ИГРОВОЙ ЦИКЛ</div><h2 id="flow-title">От лобби до результата</h2></div><a class="text-link" href="./documentation.html">Подробнее в документации</a></div>
+            <ol class="flow-list">
+                <li><span>01</span><div><h3>Подготовка</h3><p>Чтобы запустить матч, необходимо сменить карту на ножевую, включить капитанский режим и выбрать двух капитанов.</p></div></li>
+                <li><span>02</span><div><h3>Выбор</h3><p>Капитаны играют первый ножевой раунд и набирают команды. Победители второго ножевого раунда выбирают карту, после чего Watcher или администратор меняет её, а система ожидает игроков и запускает микс.</p></div></li>
+                <li><span>03</span><div><h3>Матч</h3><p>MR, Wintime или 1×1: система ведёт раунды, таймеры, смену сторон и игровые события.</p></div></li>
+                <li><span>04</span><div><h3>Результат</h3><p>Фиксируется итог, статистика игроков и PTS при подключённой MySQL.</p></div></li>
+            </ol>
+        </section>
+
+        <section class="match-modes-section" id="match-modes" aria-labelledby="match-modes-title">
+            <div class="section-heading">
+                <div><div class="eyebrow"><span></span> РЕЖИМЫ МАТЧЕЙ</div><h2 id="match-modes-title">Три формата.<br/>Три разных сценария.</h2></div>
+                <p>Выберите правила, которые подходят составу игроков и формату текущей встречи.</p>
+            </div>
+            <div class="match-modes-grid">
+                <article class="match-mode-card">
+                    <div class="mode-card-head"><span>01 / MR</span><strong>14 раундов</strong></div>
+                    <h3>MaxRounds</h3>
+                    <p>Матч состоит из чётного количества раундов — по умолчанию 14, то есть <code>hns_rounds × 2</code>. Обе команды начинают с таймером <code>00:00</code>.</p>
+                    <p>Время увеличивается у команды за террористов, а стороны меняются каждый раунд. После последнего раунда побеждает команда с большим временем.</p>
+                </article>
+                <article class="match-mode-card">
+                    <div class="mode-card-head"><span>02 / TIME</span><strong>15 минут</strong></div>
+                    <h3>Wintime</h3>
+                    <p>Каждой команде даётся заданный запас времени — по умолчанию 15 минут. Пока команда играет за террористов, её таймер уменьшается.</p>
+                    <p>Побеждает команда, которая первой израсходует своё время.</p>
+                </article>
+                <article class="match-mode-card duel-card">
+                    <div class="duel-copy">
+                        <div class="mode-card-head"><span>03 / 1 × 1</span><strong>15 минут</strong></div>
+                        <h3>Дуэль</h3>
+                        <p>Динамичный DeathMatch один на один. Линия между игроками показывает дистанцию: чем ближе вы находитесь к противнику, тем больше очков получаете. Побеждает игрок с наибольшим количеством очков.</p>
+                    </div>
+                    <div class="duel-visual-side">
+                        <div class="duel-arena" role="img" aria-label="Два игрока и линия дистанции: зелёная до 100 units, жёлтая до 250, белая до 400, красная свыше 400">
+                            <div class="duel-player"><svg viewBox="0 0 48 64" aria-hidden="true"><circle cx="24" cy="11" r="8"/><path d="M16 23h16l5 22h-8l-1 16h-8l-1-16h-8l5-22Z"/></svg><span>PLAYER 01</span></div>
+                            <div class="duel-range">
+                                <div class="range-track" aria-hidden="true"><i class="green"></i><i class="yellow"></i><i class="white"></i><i class="red"></i></div>
+                                <div class="range-labels"><span>100 UNITS</span><span>250 UNITS</span><span>400 UNITS</span><span>&gt;400 UNITS</span></div>
+                                <div class="range-legend"><span>Максимум очков</span><span>Много очков</span><span>Мало очков</span><span>Без очков</span></div>
+                            </div>
+                            <div class="duel-player"><svg viewBox="0 0 48 64" aria-hidden="true"><circle cx="24" cy="11" r="8"/><path d="M16 23h16l5 22h-8l-1 16h-8l-1-16h-8l5-22Z"/></svg><span>PLAYER 02</span></div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div><div class="eyebrow"><span></span> ГОТОВЫ К ЗАПУСКУ?</div><h2>Разверните систему<br/>на своём сервере</h2></div>
+            <div class="cta-copy"><p>Начните с требований и пошаговой установки. Конфигурация карт, команды и права подробно описаны в документации.</p><div class="actions"><a class="btn primary" href="./documentation.html#installation">Открыть инструкцию</a><a class="text-link" href="https://github.com/OpenHNS/HnsMatchSystem" target="_blank" rel="noreferrer">Исходный код</a></div></div>
+        </section>
+    </main>
+    <footer class="home-footer"><a class="brand footer-brand" href="./index.html"><span>Open<span>HNS</span></span></a><p>Open-source система матчей для Counter-Strike 1.6</p><div><a href="./documentation.html">Документация</a><a href="https://github.com/OpenHNS/HnsMatchSystem">GitHub</a></div></footer>
+</body>
 </html>

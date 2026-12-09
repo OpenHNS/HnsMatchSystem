@@ -7,24 +7,33 @@
         <link href="./style.css" rel="stylesheet"/>
         <script defer="" src="./script.js"></script>
     </head>
-    <body>
+    <body class="docs-page">
+        <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
         <header>
-            <nav>
-                <a class="brand" href="./index.html">HnsMatchSystem</a>
-                <a href="./index.html">Главная</a>
-                <a aria-current="page" href="./documentation.html">Документация</a>
-                <button aria-label="Переключить тему" id="theme">☀</button>
+            <nav aria-label="Основная навигация">
+                <a class="brand" href="./index.html" aria-label="OpenHNS — главная"><span>Open<span>HNS</span></span></a>
+                <div class="doc-nav-links"><a href="./index.html">Главная</a><a aria-current="page" href="./documentation.html">Документация</a></div>
+                <a class="github-link" href="https://github.com/OpenHNS/HnsMatchSystem" target="_blank" rel="noreferrer" aria-label="Открыть HnsMatchSystem на GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.23c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.69 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.47.11-3.05 0 0 .98-.31 3.16 1.19A11 11 0 0 1 12 6.1c.98 0 1.95.13 2.87.38 2.19-1.5 3.16-1.19 3.16-1.19.64 1.58.24 2.76.12 3.05.75.81 1.2 1.84 1.2 3.1 0 4.42-2.73 5.39-5.32 5.68.42.36.79 1.07.79 2.16v3.25c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
+                <button class="theme-toggle" aria-label="Переключить тему" id="theme">☀</button>
             </nav>
         </header>
         <main class="layout">
-            <aside class="sidebar"><strong>Документация</strong>
+            <aside class="sidebar"><div class="sidebar-title"><span>DOCS</span><strong>Содержание</strong></div>
                 <a href="#installation">1. Установка системы</a>
                 <a href="#maps">2. Настройка карт</a>
                 <a href="#mysql">3. PTS и MySQL</a>
                 <a href="#watcher">4. Watcher и Full Watcher</a>
                 <a href="#commands">5. Команды и CVAR</a>
-                <a href="#battles">6. Battle Race</a></aside>
-            <article><div class="eyebrow">ДОКУМЕНТАЦИЯ</div><h1 id="intro">HnsMatchSystem</h1><p>Руководство по установке и настройке микс-системы. Материалы из <a href="https://github.com/OpenHNS/HnsMatchSystem/wiki">официальной Wiki</a>.</p>
+                <a href="#battles">6. Battle Race</a>
+                <div class="sidebar-help"><span>Нужна помощь?</span><a href="https://github.com/OpenHNS/HnsMatchSystem/issues" target="_blank" rel="noreferrer">Создать Issue</a></div>
+            </aside>
+            <article>
+                <div class="doc-hero">
+                    <div class="eyebrow"><span></span> ДОКУМЕНТАЦИЯ · AMX MOD X</div>
+                    <h1 id="intro">Настройте систему<br/><em>без лишних догадок.</em></h1>
+                    <p>Полное руководство по установке и настройке HnsMatchSystem для сервера Counter-Strike 1.6.</p>
+                    <div class="doc-meta"><span><b>6</b> разделов</span><span><b>AMXX</b> 1.9+</span><a href="https://github.com/OpenHNS/HnsMatchSystem/wiki">Официальная Wiki</a></div>
+                </div>
                 <section class="doc-section" id="installation"><h2>1. Установка системы</h2>
 <h3 id="installation-1">1. Установка зависимостей</h3>
 <p><strong>1.1.</strong> Первым делом, вам необходимо установить все зависимости для микс системы.</p>
@@ -998,6 +1007,6 @@ spawn 2     = k
                 <a href="#battles-6">6. Поведение в captain-режиме</a>
                 <a href="#battles-7">7. Типовые проблемы</a></div></aside>
         </main>
-        <footer>HnsMatchSystem · Counter-Strike 1.6 / AMX Mod X</footer>
+        <footer class="docs-footer"><span>OpenHNS</span><p>Документация для Counter-Strike 1.6 / AMX Mod X</p><a href="#intro">В начало</a></footer>
     </body>
 </html>
